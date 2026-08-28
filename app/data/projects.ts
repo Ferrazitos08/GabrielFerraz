@@ -11,7 +11,11 @@ export interface Project {
 
   published: boolean;
 
+  // Imagem usada na página Works
   thumbnail: string;
+
+  // Imagem de capa usada dentro da página individual do projeto
+  poster: string;
 
   year: string;
   duration: string;
@@ -37,6 +41,7 @@ export const projects: Project[] = [
     published: true,
 
     thumbnail: "/thumbs/thumb 00.jpg",
+    poster: "/thumbs/thumb 00.jpg",
 
     year: "2026",
     duration: "",
@@ -62,6 +67,7 @@ export const projects: Project[] = [
     published: true,
 
     thumbnail: "/thumbs/thumb 1.jpg",
+    poster: "/thumbs/thumb 1.jpg",
 
     year: "2025",
     duration: "04:12",
@@ -90,8 +96,9 @@ export const projects: Project[] = [
     videoId: "dIJ1sV8yJj4",
 
     published: true,
-    
+
     thumbnail: "/thumbs/thumb 2.jpg",
+    poster: "/thumbs/thumb 2.jpg",
 
     year: "2026",
     duration: "",
@@ -119,8 +126,9 @@ export const projects: Project[] = [
     videoId: "1218561922",
 
     published: true,
-    
+
     thumbnail: "/thumbs/thumb 3.jpg",
+    poster: "/thumbs/thumb 3.jpg",
 
     year: "2026",
     duration: "",
@@ -151,6 +159,7 @@ export const projects: Project[] = [
     published: true,
 
     thumbnail: "/thumbs/thumb 4.jpg",
+    poster: "/thumbs/thumb 4.jpg",
 
     year: "2025",
     duration: "18 min",
@@ -180,20 +189,21 @@ export const projects: Project[] = [
     published: false,
 
     thumbnail: "/thumbs/thumb 5.jpg",
+    poster: "/posters/passos-retumbantes.jpg",
 
     year: "2025",
     duration: "03:40",
     category: "Documentary",
 
     roles: ["Editing"],
-    client: "Afroturismo Bahia",
+    client: "Travessia Filmes",
 
     description: "Documentary project.",
 
     gallery: [
-      "/frames/passos/01.jpg",
-      "/frames/passos/02.jpg",
-      "/frames/passos/03.jpg",
+      "/frames/passos/PASSOS01.jpg",
+      "/frames/passos/PASSOS02.jpg",
+      "/frames/passos/PASSOS03.jpg",
     ],
   },
 
@@ -209,6 +219,7 @@ export const projects: Project[] = [
     published: false,
 
     thumbnail: "/thumbs/thumb 6.jpg",
+    poster: "/posters/as-queer-as-fashion.jpg",
 
     year: "2026",
     duration: "04:02",
@@ -220,9 +231,9 @@ export const projects: Project[] = [
     description: "Fashion film.",
 
     gallery: [
-      "/frames/joanne/01.jpg",
-      "/frames/joanne/02.jpg",
-      "/frames/joanne/03.jpg",
+      "/frames/joanne/AQAF01.jpg",
+      "/frames/joanne/AQAF02.jpg",
+      "/frames/joanne/AQAF03.jpg",
     ],
   },
 
@@ -238,20 +249,21 @@ export const projects: Project[] = [
     published: false,
 
     thumbnail: "/thumbs/thumb 7.jpg",
+    poster: "/posters/o-espaco-e-o-lugar.jpg",
 
     year: "2026",
     duration: "03:55",
     category: "Short Film",
 
     roles: ["Editing"],
-    client: "Independent",
+    client: "OASIS - Produtora",
 
     description: "Short fiction film.",
 
     gallery: [
-      "/frames/leo-foguete/01.jpg",
-      "/frames/leo-foguete/02.jpg",
-      "/frames/leo-foguete/03.jpg",
+      "/frames/O ESPACO/OEEOL01.jpg",
+      "/frames/O ESPACO/OEEOL02.jpg",
+      "/frames/O ESPACO/OEEOL03.jpg",
     ],
   },
 
@@ -267,6 +279,7 @@ export const projects: Project[] = [
     published: true,
 
     thumbnail: "/thumbs/thumb 8.jpg",
+    poster: "/thumbs/thumb 8.jpg",
 
     year: "2025",
     duration: "05:00",

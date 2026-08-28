@@ -25,7 +25,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <div className="project-poster">
           <img
-            src={project.thumbnail}
+            src={project.poster}
             alt={project.title}
           />
         </div>
