@@ -201,9 +201,9 @@ export const projects: Project[] = [
     description: "Documentary project.",
 
     gallery: [
-      "/frames/passos/PASSOS01.jpg",
-      "/frames/passos/PASSOS02.jpg",
-      "/frames/passos/PASSOS03.jpg",
+      "/frames/Passos/PASSOS01.jpg",
+      "/frames/Passos/PASSOS02.jpg",
+      "/frames/Passos/PASSOS03.jpg",
     ],
   },
 
@@ -231,9 +231,9 @@ export const projects: Project[] = [
     description: "Fashion film.",
 
     gallery: [
-      "/frames/joanne/AQAF01.jpg",
-      "/frames/joanne/AQAF02.jpg",
-      "/frames/joanne/AQAF03.jpg",
+      "/frames/Joanne/AQAF01.jpg",
+      "/frames/Joanne/AQAF02.jpg",
+      "/frames/Joanne/AQAF03.jpg",
     ],
   },
 
