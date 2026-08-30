@@ -24,10 +24,7 @@ const fonts = [
   "MidcentDisco-Regular",
 ];
 
-export default function Logo({
-  reelMode,
-}: LogoProps) {
-
+export default function Logo({ reelMode }: LogoProps) {
   const [fontIndex, setFontIndex] = useState(0);
   const [active, setActive] = useState(false);
 
@@ -37,6 +34,23 @@ export default function Logo({
   });
 
   useEffect(() => {
+    let mounted = true;
+
+    const customFonts = [
+      "Soge-Regular",
+      "Helvetica Neue XBlkCn",
+      "Cooper LT BT",
+      "Futura Std",
+      "Neutralis Rounded",
+      "Bootzy",
+      "Monigue",
+      "Relaxe",
+      "MidcentDisco-Regular",
+    ];
+
+    customFonts.forEach((font) => {
+      document.fonts.load(`160px "${font}"`);
+    });
 
     setActive(true);
 
@@ -63,23 +77,36 @@ export default function Logo({
     const timeouts: NodeJS.Timeout[] = [];
 
     timings.forEach((delay, index) => {
-
       accumulated += delay;
 
       if (index >= fonts.length) return;
 
-      const timeout = setTimeout(() => {
+      const timeout = setTimeout(async () => {
+        const font = fonts[index];
+
+        if (
+          !font.includes(",") &&
+          ![
+            "Arial",
+            "Verdana",
+            "Palatino",
+            "Didot",
+            "Courier New",
+            "Futura",
+          ].includes(font)
+        ) {
+          await document.fonts.load(`160px "${font}"`);
+        }
+
+        if (!mounted) return;
 
         setFontIndex(index);
-
       }, accumulated);
 
       timeouts.push(timeout);
-
     });
 
     const handleMouseMove = (e: MouseEvent) => {
-
       const x =
         (e.clientX / window.innerWidth - 0.5) * 12;
 
@@ -87,15 +114,12 @@ export default function Logo({
         (e.clientY / window.innerHeight - 0.5) * 12;
 
       setPosition({ x, y });
-
     };
 
-    window.addEventListener(
-      "mousemove",
-      handleMouseMove
-    );
+    window.addEventListener("mousemove", handleMouseMove);
 
     return () => {
+      mounted = false;
 
       timeouts.forEach(clearTimeout);
 
@@ -103,28 +127,32 @@ export default function Logo({
         "mousemove",
         handleMouseMove
       );
-
     };
-
   }, []);
 
   return (
-
-    <h1
-      className={
-        active
-          ? reelMode
-            ? "logo active logo-light"
-            : "logo active"
-          : "logo"
-      }
-      style={{
-        fontFamily: fonts[fontIndex],
-        translate: `${position.x}px ${position.y}px`,
-      }}
-    >
-      Gabriel Ferraz
-    </h1>
-
+    <div className="logo-position">
+      <div
+        className="logo-mouse"
+        style={{
+          transform: `translate(${position.x}px, ${position.y}px)`,
+        }}
+      >
+        <h1
+          className={
+            active
+              ? reelMode
+                ? "logo active logo-light"
+                : "logo active"
+              : "logo"
+          }
+          style={{
+            fontFamily: fonts[fontIndex],
+          }}
+        >
+          Gabriel Ferraz
+        </h1>
+      </div>
+    </div>
   );
 }
