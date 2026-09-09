@@ -35,7 +35,7 @@ export default function AboutPage() {
               Graduated in Cinema and Audiovisual from the
               Federal University of Recôncavo da Bahia,
               Gabriel works across editing and filmmaking,
-              developing projects that move between
+              developing projects that move between music,
               commercial and independent cinema.
             </p>
 
@@ -44,7 +44,7 @@ export default function AboutPage() {
           <div className="about-details">
 
             <div className="about-column">
-              <h2>Selected Clients</h2>
+              <h2>Edited for</h2>
 
               <p>B+ca</p>
               <p>Liniker</p>
@@ -58,13 +58,13 @@ export default function AboutPage() {
               <p>Salvador, Brazil</p>
 
               <h2 className="about-subtitle">
-                Available for
+                Rep by
               </h2>
 
-              <p>Editing</p>
-              <p>Film</p>
-              <p>Music</p>
-              <p>Advertising</p>
+              <p>B+ca</p>
+              <p></p>
+              <p></p>
+              <p></p>
             </div>
 
           </div>
