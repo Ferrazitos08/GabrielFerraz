@@ -41,7 +41,7 @@ export default function ContactPage() {
           </a>
 
           <a
-            href="https://www.linkedin.com/"
+            href="https://www.linkedin.com/in/gsferraz/"
             target="_blank"
             rel="noopener noreferrer"
           >

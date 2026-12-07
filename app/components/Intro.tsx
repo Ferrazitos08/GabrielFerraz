@@ -8,23 +8,35 @@ import ReelPlayer from "./ReelPlayer";
 import ProjectTitle from "./ProjectTitle";
 import VideoModal from "./VideoModal";
 
-import { projects, Project } from "../data/projects";
+import { projects } from "../data/projects";
+import { useProjectPlayer } from "./useProjectPlayer";
+import {
+  INTRO_DURATION,
+  markIntroPlayed,
+  shouldPlayIntro,
+} from "./introTiming";
 
 export default function Intro() {
-  const [reelMode, setReelMode] = useState(false);
+  // Intro completa só ao abrir o site pela home
+  // (regras em introTiming.ts)
+  const [playIntro] = useState(shouldPlayIntro);
+  const [reelMode, setReelMode] = useState(!playIntro);
   const [currentProject, setCurrentProject] = useState(0);
   const [showCursor, setShowCursor] = useState(false);
 
-  const [selectedProject, setSelectedProject] =
-    useState<Project | null>(null);
+  const player = useProjectPlayer();
 
   useEffect(() => {
+    if (!playIntro) return;
+
+    markIntroPlayed();
+
     const timer = setTimeout(() => {
       setReelMode(true);
-    }, 4000);
+    }, INTRO_DURATION);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [playIntro]);
 
   return (
     <section className={reelMode ? "intro reel-mode" : "intro"}>
@@ -36,7 +48,8 @@ export default function Intro() {
         currentProject={currentProject}
         setCurrentProject={setCurrentProject}
         setShowCursor={setShowCursor}
-        onOpen={setSelectedProject}
+        onOpen={player.open}
+        paused={player.project !== null}
       />
 
       <Logo reelMode={reelMode} />
@@ -48,8 +61,9 @@ export default function Intro() {
       )}
 
       <VideoModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        project={player.project}
+        onClose={player.close}
+        onNavigate={player.navigate}
       />
 
     </section>

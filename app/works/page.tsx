@@ -1,15 +1,13 @@
 "use client";
 
-import { useState } from "react";
-
 import WorkCard from "../components/WorkCard";
 import VideoModal from "../components/VideoModal";
 
-import { projects, Project } from "../data/projects";
+import { projects } from "../data/projects";
+import { useProjectPlayer } from "../components/useProjectPlayer";
 
 export default function WorksPage() {
-  const [selectedProject, setSelectedProject] =
-    useState<Project | null>(null);
+  const player = useProjectPlayer();
 
   return (
     <main className="works-page">
@@ -28,15 +26,16 @@ export default function WorksPage() {
           <WorkCard
             key={project.slug}
             project={project}
-            onOpen={setSelectedProject}
+            onOpen={player.open}
           />
         ))}
 
       </section>
 
       <VideoModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        project={player.project}
+        onClose={player.close}
+        onNavigate={player.navigate}
       />
 
     </main>

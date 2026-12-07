@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Project } from "../data/projects";
-import { useRef } from "react";
+import { Project, roleLabel } from "../data/projects";
+import { ViewTransition, useRef } from "react";
+
+import { PROJECT_VIEW } from "./projectView";
 
 interface WorkCardProps {
   project: Project;
@@ -35,18 +37,28 @@ export default function WorkCard({
 
   const cardContent = (
     <>
+      <ViewTransition name={`film-${project.slug}`}>
       <video
         ref={videoRef}
         className="work-thumbnail"
-        src={project.video}
         poster={project.thumbnail}
         muted
         playsInline
         preload="metadata"
-      />
+      >
+        <source
+          src={project.videoMobile}
+          type="video/mp4"
+          media="(max-width: 800px)"
+        />
+        <source src={project.video} type="video/mp4" />
+      </video>
+      </ViewTransition>
 
       <div className="work-info">
         <h2>{project.title}</h2>
+
+        <p className="work-role">{roleLabel(project)}</p>
 
         <p>
           {project.year}
@@ -57,9 +69,9 @@ export default function WorkCard({
     </>
   );
 
-  // Projetos ainda não publicados
-  // abrem a página editorial do filme.
-  if (!project.published) {
+  // Abre a página do filme (sempre, no modo "page";
+  // no modo "player", só para projetos sem vídeo público).
+  if (!project.published || PROJECT_VIEW === "page") {
     return (
       <Link
         href={`/works/${project.slug}`}

@@ -1,6 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { preload } from "react-dom";
+
+// Arquivos das fontes do logo (WOFF2, só com as letras do nome).
+// Começam a baixar junto com o HTML, antes da animação.
+const fontFiles = [
+  "Soge-Regular",
+  "HelveticaNeueLTStd-XBlkCn",
+  "CooperLtBTBold",
+  "FuturaStd-Bold",
+  "Neutralis-RegularRounded",
+  "Bootzy_TM",
+  "Monigue",
+  "Relaxe",
+  "MidcentDisco-Regular",
+];
+
+// Se uma fonte demorar mais que isso, a animação segue
+// em frente em vez de travar esperando a internet.
+const FONT_WAIT_LIMIT = 250;
 
 interface LogoProps {
   reelMode: boolean;
@@ -25,6 +44,14 @@ const fonts = [
 ];
 
 export default function Logo({ reelMode }: LogoProps) {
+  fontFiles.forEach((file) => {
+    preload(`/fonts/${file}.woff2`, {
+      as: "font",
+      type: "font/woff2",
+      crossOrigin: "anonymous",
+    });
+  });
+
   const [fontIndex, setFontIndex] = useState(0);
   const [active, setActive] = useState(false);
 
@@ -76,6 +103,8 @@ export default function Logo({ reelMode }: LogoProps) {
 
     const timeouts: NodeJS.Timeout[] = [];
 
+    // A troca de fontes roda sempre que a home abre, inclusive
+    // voltando de outra página (aí já por cima do vídeo).
     timings.forEach((delay, index) => {
       accumulated += delay;
 
@@ -95,7 +124,12 @@ export default function Logo({ reelMode }: LogoProps) {
             "Futura",
           ].includes(font)
         ) {
-          await document.fonts.load(`160px "${font}"`);
+          await Promise.race([
+            document.fonts.load(`160px "${font}"`),
+            new Promise((resolve) =>
+              setTimeout(resolve, FONT_WAIT_LIMIT)
+            ),
+          ]);
         }
 
         if (!mounted) return;

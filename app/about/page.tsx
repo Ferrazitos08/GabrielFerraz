@@ -58,13 +58,10 @@ export default function AboutPage() {
               <p>Salvador, Brazil</p>
 
               <h2 className="about-subtitle">
-                Rep by
+                Currently
               </h2>
 
-              <p>B+ca</p>
-              <p></p>
-              <p></p>
-              <p></p>
+              <p>Editor at B+ca</p>
             </div>
 
           </div>

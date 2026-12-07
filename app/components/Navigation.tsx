@@ -4,34 +4,41 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { INTRO_DURATION, shouldPlayIntro } from "./introTiming";
+
 export default function Navigation() {
   const pathname = usePathname();
 
   const [hovered, setHovered] = useState<string | null>(null);
-  const [visible, setVisible] = useState(false);
 
   const isHome = pathname === "/";
 
-  useEffect(() => {
-    if (!isHome) {
-      setVisible(true);
-      return;
-    }
+  // Abrindo o site pela home, o menu aparece junto com o
+  // vídeo, quando a intro termina. Em qualquer outro caso
+  // ele já aparece direto.
+  const [visible, setVisible] = useState(
+    () => !isHome || !shouldPlayIntro()
+  );
 
-    setVisible(false);
+  useEffect(() => {
+    if (visible) return;
 
     const timer = setTimeout(() => {
       setVisible(true);
-    }, 5500);
+    }, INTRO_DURATION);
 
     return () => clearTimeout(timer);
-  }, [isHome]);
+  }, [visible]);
 
   return (
     <nav
       className={`navigation ${
         isHome ? "navigation-light" : ""
-      } ${visible ? "navigation-visible" : "navigation-hidden"}`}
+      } ${
+        visible || !isHome
+          ? "navigation-visible"
+          : "navigation-hidden"
+      }`}
     >
 
       {!isHome && (
