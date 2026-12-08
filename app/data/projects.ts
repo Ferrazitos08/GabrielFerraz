@@ -50,21 +50,6 @@ export interface Credit {
   name: string;
 }
 
-// PROTÓTIPO: textos provisórios até chegarem as informações reais
-const XXX_SYNOPSIS =
-  "XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX XXX.";
-
-const XXX_CREDITS: Credit[] = [
-  { role: "Director", name: "XXX" },
-  { role: "Production Company", name: "XXX" },
-  { role: "Executive Producer", name: "XXX" },
-  { role: "Director of Photography", name: "XXX" },
-  { role: "Editor", name: "Gabriel Ferraz" },
-  { role: "Colorist", name: "XXX" },
-  { role: "Sound Design", name: "XXX" },
-  { role: "Music", name: "XXX" },
-];
-
 export const projects: Project[] = [
   {
     title: "PUSSYCAT DOLLS",
@@ -180,7 +165,7 @@ export const projects: Project[] = [
     duration: "",
     category: "Mini Documentary",
 
-    roles: ["Editor"],
+    roles: ["Editor", "Colorist"],
     client: "Emicida",
 
     description: "Mini documentary edited for Emicida.",
@@ -193,7 +178,16 @@ export const projects: Project[] = [
 
     synopsis:
       "Mini doc “Us Memo Preto Zica” – Ep. 1, following the recording and construction of “Us memo preto zica”, track 9 of Emicida's album Emicida Racional VL 2 – Mesmas Cores & Mesmos Valores.",
-    credits: XXX_CREDITS,
+    credits: [
+      { role: "Production Company", name: "B+ca" },
+      { role: "Directors", name: "@brunolbvidz & @carolyny" },
+      { role: "Production", name: "B+ca" },
+      { role: "Motion", name: "Diego" },
+      { role: "Editor", name: "Gabriel Ferraz" },
+      { role: "Colorist", name: "Gabriel Ferraz" },
+      { role: "Post-Production Coordinator", name: "@duronald" },
+      { role: "Post-Production Assistant", name: "@erdosolinad" },
+    ],
   },
 
   {
@@ -368,7 +362,7 @@ export const projects: Project[] = [
     duration: "04:02",
     category: "Fashion Film",
 
-    roles: ["Editor", "Online Editor", "Colorist"],
+    roles: ["Editor", "Online Editor", "Colorist", "Sound Mixer"],
     client: "Joanne Labixa & Xbagunça",
 
     description: "Fashion film.",
@@ -379,8 +373,20 @@ export const projects: Project[] = [
       "/frames/Joanne/AQAF03.jpg",
     ],
 
-    synopsis: XXX_SYNOPSIS,
-    credits: XXX_CREDITS,
+    synopsis:
+      "A fashion film that celebrates the originality and vision of two artists who, through clothing, express their own ways of seeing and understanding fashion and the world.",
+    credits: [
+      { role: "Directed & Produced by", name: "Joanne Labixa & Rodrigo Xavier" },
+      { role: "Assistant Director", name: "Taylon Protásio" },
+      { role: "Assistant Producer", name: "Arthur Soll" },
+      { role: "Director of Photography & Stills", name: "Gabriel Moreno" },
+      { role: "Sound Director", name: "Otávio Conceição" },
+      { role: "Costume Design", name: "Joanne Labixa & Rodrigo Xavier" },
+      { role: "Editor", name: "Gabriel Ferraz" },
+      { role: "Finishing", name: "Gabriel Ferraz" },
+      { role: "Colorist", name: "Gabriel Ferraz" },
+      { role: "Sound Mix", name: "Gabriel Ferraz" },
+    ],
   },
 
   {
@@ -403,8 +409,8 @@ export const projects: Project[] = [
     duration: "03:55",
     category: "Short Film",
 
-    roles: ["Editor", "Online Editor", "Colorist"],
-    client: "OASIS - Produtora",
+    roles: ["Editor", "Online Editor", "Colorist", "Sound Editor"],
+    client: "Oásis Produtora",
 
     description: "Short fiction film.",
 
@@ -414,8 +420,41 @@ export const projects: Project[] = [
       "/frames/O ESPACO/OEEOL03.jpg",
     ],
 
-    synopsis: XXX_SYNOPSIS,
-    credits: XXX_CREDITS,
+    synopsis:
+      "A film by Roberto Saturnino, born to celebrate ancestry, the power of imagination and the awakening of a new generation. An Afrofuturist narrative that invites us to reflect on identity, memory and the future.",
+    credits: [
+      { role: "Production Company", name: "Oásis Produtora" },
+      { role: "Written & Directed by", name: "Roberto Saturnino" },
+      { role: "Starring", name: "Ryan Sacramento (Pedro), Diosnara Silva (Adelaide), Mônica Anjos (Griô) & Gildete Silva (Grandmother)" },
+      { role: "Extras", name: "Rosangela Daltro, Kizi Nauane & Karoline Antônia" },
+      { role: "Executive Producer", name: "Roberto Saturnino" },
+      { role: "Executive Assistant", name: "Gabriella Fiais" },
+      { role: "Assistant Director", name: "Ema Ribeiro" },
+      { role: "Line Producer", name: "Marvin Pereira" },
+      { role: "1st Production Assistant", name: "Gabriella Fiais" },
+      { role: "2nd Production Assistant", name: "Cassio Duarte" },
+      { role: "Director of Photography", name: "Wendel Assis" },
+      { role: "Camera Assistant", name: "Gabriel Dias" },
+      { role: "Grips", name: "Junior Nascimento & Alexsandro Venas" },
+      { role: "Art Director", name: "Mirella Silveira" },
+      { role: "Art Assistant", name: "João Guimarães" },
+      { role: "Makeup", name: "Lais Cristina & João Guimarães" },
+      { role: "Costume Design", name: "Tons da Terra | Moda Afro & João Guimarães" },
+      { role: "Sound Director & Sound Recordist", name: "Guto Peixinho" },
+      { role: "Sound Assistant", name: "Danilo Araújo" },
+      { role: "Editor", name: "Gabriel Ferraz" },
+      { role: "Colorist", name: "Gabriel Ferraz" },
+      { role: "Sound Editor", name: "Gabriel Ferraz" },
+      { role: "Finishing", name: "Gabriel Ferraz" },
+      { role: "Mastering", name: "Gabriel Ferraz" },
+      { role: "Stills", name: "Gabriela Palha" },
+      { role: "Logger", name: "Lucas Cerqueira" },
+      { role: "Acting Coach", name: "Rool Cerqueira" },
+      { role: "Communications Coordinator", name: "Lucas Sousa" },
+      { role: "Social Media", name: "Giovane Alcântara" },
+      { role: "Press Office", name: "Lab Arroio" },
+      { role: "Design", name: "Isadora Duarte & Gustavo Cavalcante" },
+    ],
   },
 
   {

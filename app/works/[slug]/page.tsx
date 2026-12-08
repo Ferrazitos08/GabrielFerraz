@@ -132,6 +132,14 @@ export default async function ProjectPage({ params }: Props) {
             {project.synopsis}
           </p>
 
+          {/* Filmes sem vídeo público: ainda em circulação */}
+          {!project.published && (
+            <p className="project-circulation">
+              This film is still in circulation, so only a
+              preview is available here.
+            </p>
+          )}
+
         </div>
 
       </section>
